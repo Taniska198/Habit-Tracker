@@ -1,0 +1,42 @@
+{
+    "Studying": [
+        {
+            "date": "2026-07-25",
+            "status": 1
+        },
+        {
+            "date": "2026-12-05",
+            "status": 1
+        }
+    ],
+    "Washing": [
+        {
+            "date": "2026-07-25",
+            "status": 1
+        },
+        {
+            "date": "2026-12-05",
+            "status": 0
+        }
+    ],
+    "Meditation": [
+        {
+            "date": "2026-07-25",
+            "status": 0
+        },
+        {
+            "date": "2026-12-05",
+            "status": 1
+        }
+    ],
+    "Exercise": [
+        {
+            "date": "2026-07-25",
+            "status": 1
+        },
+        {
+            "date": "2026-12-05",
+            "status": 0
+        }
+    ]
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habit Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="head">
+    <div>
+      <h1>Habit Tracker</h1>
+      <p class="head__sub">Small marks, every day &mdash; the dot grid fills in on its own.</p>
+    </div>
+    <form id="addForm" class="add-form">
+      <input type="text" id="habitInput" placeholder="Add a new habit&hellip;" autocomplete="off" required />
+      <button type="submit">Add</button>
+    </form>
+  </header>
+
+  <main>
+    <section id="habitList" class="habit-list" aria-label="Your habits">
+      <!-- habit cards injected here -->
+    </section>
+
+    <p id="emptyState" class="empty-state" hidden>
+      No habits yet &mdash; add your first one above to start filling in the grid.
+    </p>
+
+    <section class="chart-panel">
+      <div class="chart-panel__head">
+        <h2>Progress chart</h2>
+        <p>Rendered server-side &middot; Python + matplotlib, same as the original script</p>
+      </div>
+      <img id="chartImg" alt="Stacked bar chart of completed vs not completed days per habit" />
+      <p id="chartEmpty" class="empty-state" hidden>Add a habit and mark a few days to see the chart.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Data saved to <code>backend/habits.json</code></span>
+    <span>Stack: Python &middot; Flask &middot; matplotlib &middot; vanilla JS</span>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
