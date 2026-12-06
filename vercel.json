@@ -5,7 +5,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://habit-tracker-xxkx.onrender.com/api/:path*"
+      "destination": "https://habit-tracker-ybgy.onrender.com/api/:path*"
     }
   ]
 }
