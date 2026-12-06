@@ -1,4 +1,4 @@
-const API = "https://habit-tracker-xxkx.onrender.com/api";
+const API = "/api";
 
 async function getJSON(url, options = {}) {
   const res = await fetch(url, options);
