@@ -2,7 +2,7 @@
 // BACKEND API CONFIGURATION
 // ==========================================
 
-const DIRECT_API = "https://habit-tracker-xxkx.onrender.com/api";
+const DIRECT_API = "https://habit-tracker-ybgy.onrender.com/api";
 
 let API = "/api";
 let apiReady = false;
