@@ -19,11 +19,17 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from flask import Flask, jsonify, request, send_from_directory
+from flask_cors import CORS
 
 import habit_data as hd
 
 FRONTEND_DIR = os.path.join(os.path.dirname(__file__), "..", "frontend")
 app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
+CORS(app, resources={
+    r"/api/*": {
+        "origins": os.environ.get("FRONTEND_ORIGIN", "*")
+    }
+})
 
 hd.load_data()
 
