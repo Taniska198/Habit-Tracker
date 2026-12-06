@@ -25,20 +25,24 @@ app = Flask(__name__, static_folder=None)
 # CORS CONFIGURATION
 # ==========================================
 
+ALLOWED_ORIGINS = [
+    "https://habit-tracker-frontend-one-xi.vercel.app",
+    "https://habit-tracker-frontend-rjb4m01ky-taniska-kumari.vercel.app",
+    "https://habit-tracker-frontend-git-main-taniska-kumari.vercel.app",
+    "http://localhost:5500",
+    "http://127.0.0.1:5500"
+]
+
+frontend_origin = os.environ.get("FRONTEND_ORIGIN", "")
+
+if frontend_origin:
+    ALLOWED_ORIGINS.append(frontend_origin.rstrip("/"))
+
 CORS(
     app,
     resources={
         r"/api/*": {
-            "origins": [
-                "https://habit-tracker-frontend-one-xi.vercel.app",
-                "https://habit-tracker-frontend-rjb4m01ky-taniska-kumari.vercel.app",
-                os.environ.get(
-                    "FRONTEND_ORIGIN",
-                    "https://habit-tracker-frontend-one-xi.vercel.app"
-                ).rstrip("/"),
-                "http://localhost:5500",
-                "http://127.0.0.1:5500"
-            ],
+            "origins": ALLOWED_ORIGINS,
             "methods": [
                 "GET",
                 "POST",
@@ -46,7 +50,8 @@ CORS(
                 "OPTIONS"
             ],
             "allow_headers": [
-                "Content-Type"
+                "Content-Type",
+                "Accept"
             ]
         }
     }
@@ -64,13 +69,15 @@ hd.load_data()
 # BACKEND STATUS
 # ==========================================
 
-@app.route("/")
-@app.route("/api/health")
+@app.route("/", methods=["GET"])
+@app.route("/api/health", methods=["GET"])
 def index():
 
     return jsonify({
         "ok": True,
-        "message": "Habit Tracker Backend is running"
+        "status": "online",
+        "message": "Habit Tracker Backend is running",
+        "version": "2.0"
     }), 200
 
 
@@ -81,7 +88,7 @@ def index():
 @app.route("/api/habits", methods=["GET"])
 def get_habits():
 
-    return jsonify(hd.summary())
+    return jsonify(hd.summary()), 200
 
 
 # ==========================================
@@ -94,6 +101,13 @@ def post_habit():
     data = request.get_json(silent=True) or {}
 
     name = data.get("name", "")
+
+    if not isinstance(name, str) or not name.strip():
+
+        return jsonify({
+            "ok": False,
+            "message": "Habit name is required"
+        }), 400
 
     ok, msg = hd.add_habit(name)
 
@@ -122,7 +136,7 @@ def mark_habit(name):
 
         return jsonify({
             "ok": False,
-            "message": "status must be 0 or 1"
+            "message": "Status must be 0 or 1"
         }), 400
 
     ok, msg = hd.mark_habit(
@@ -168,7 +182,7 @@ def chart():
 
         return jsonify({
             "image": None
-        })
+        }), 200
 
     names = [
         d["name"] for d in data
@@ -231,28 +245,30 @@ def chart():
 
     fig.tight_layout()
 
-    buf = io.BytesIO()
+    try:
 
-    fig.savefig(
-        buf,
-        format="png",
-        transparent=True,
-        bbox_inches="tight"
-    )
+        with io.BytesIO() as buf:
 
-    plt.close(fig)
+            fig.savefig(
+                buf,
+                format="png",
+                transparent=True,
+                bbox_inches="tight"
+            )
 
-    buf.seek(0)
+            buf.seek(0)
 
-    encoded = base64.b64encode(
-        buf.read()
-    ).decode("ascii")
+            encoded = base64.b64encode(
+                buf.read()
+            ).decode("ascii")
 
-    buf.close()
+    finally:
+
+        plt.close(fig)
 
     return jsonify({
         "image": f"data:image/png;base64,{encoded}"
-    })
+    }), 200
 
 
 # ==========================================
