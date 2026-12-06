@@ -18,16 +18,20 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 
 import habit_data as hd
 
-FRONTEND_DIR = os.path.join(os.path.dirname(__file__), "..", "frontend")
-app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
+app = Flask(__name__, static_folder=None)
 CORS(app, resources={
     r"/api/*": {
-        "origins": os.environ.get("FRONTEND_ORIGIN", "*")
+        "origins": [
+            "https://habit-tracker-frontend-one-xi.vercel.app",
+            os.environ.get("FRONTEND_ORIGIN", "https://habit-tracker-frontend-one-xi.vercel.app").rstrip("/"),
+            "http://localhost:5500",
+            "http://127.0.0.1:5500"
+        ]
     }
 })
 
@@ -35,8 +39,9 @@ hd.load_data()
 
 
 @app.route("/")
+@app.route("/api/health")
 def index():
-    return send_from_directory(FRONTEND_DIR, "index.html")
+    return jsonify({"ok": True, "message": "Habit Tracker Backend is running"})
 
 
 @app.route("/api/habits", methods=["GET"])
@@ -109,4 +114,4 @@ def chart():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
